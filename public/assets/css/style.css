@@ -1,4 +1,3 @@
-
 /* ==========================
    VARIABLES
 ========================== */
@@ -31,6 +30,12 @@ body {
     color: var(--text);
     background-color: var(--background);
     line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
 }
 
 /* ==========================
@@ -38,11 +43,13 @@ body {
 ========================== */
 
 header {
+    width: 100%;
     background-color: var(--primary);
     color: var(--white);
 }
 
 .navbar {
+    width: 100%;
     max-width: 1100px;
     margin: auto;
     padding: 15px 20px;
@@ -60,6 +67,7 @@ header {
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 25px;
     list-style: none;
 }
@@ -79,6 +87,7 @@ header {
 ========================== */
 
 .presentation {
+    width: calc(100% - 40px);
     max-width: 900px;
     margin: 50px auto;
     padding: 30px;
@@ -96,6 +105,10 @@ header {
     border-radius: 50%;
 }
 
+.presentation-content {
+    flex: 1;
+}
+
 .presentation-content h1 {
     color: var(--primary);
     margin-bottom: 15px;
@@ -106,20 +119,29 @@ header {
 ========================== */
 
 .formation {
+    width: calc(100% - 40px);
     max-width: 900px;
     margin: 50px auto;
-    padding: 20px;
+}
+
+.formation > h2 {
+    display: table;
+    width: auto;
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--primary);
 }
 
 .formation article {
-    margin-top: 20px;
+    width: 100%;
+    margin: 15px 0;
     padding: 20px;
     background-color: var(--white);
     border-left: 4px solid var(--primary);
     border-radius: 8px;
 }
 
-.formation h3 {
+.formation article h3 {
     margin-bottom: 10px;
 }
 
@@ -128,17 +150,22 @@ header {
 ========================== */
 
 .competences {
+    width: calc(100% - 40px);
     max-width: 900px;
     margin: 50px auto;
-    padding: 20px;
 }
 
-.competences h2 {
+.competences > h2 {
+    display: table;
+    width: auto;
+    padding-bottom: 5px;
     margin-bottom: 25px;
+    border-bottom: 2px solid var(--primary);
 }
 
 .competences article {
     display: inline-block;
+    vertical-align: top;
     width: 30%;
     padding: 25px;
     margin-right: 2%;
@@ -152,9 +179,17 @@ header {
 ========================== */
 
 .contact {
+    width: calc(100% - 40px);
     max-width: 900px;
     margin: 50px auto;
-    padding: 20px;
+}
+
+.contact > h2 {
+    display: table;
+    width: auto;
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--primary);
 }
 
 .contact form {
@@ -173,7 +208,9 @@ header {
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
-    font: inherit;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: var(--white);
 }
 
 .contact textarea {
@@ -200,6 +237,7 @@ header {
 ========================== */
 
 footer {
+    width: 100%;
     padding: 20px;
     text-align: center;
     background-color: var(--primary);
@@ -207,37 +245,71 @@ footer {
 }
 
 /* ==========================
-   RESPONSIVE
+   TABLETTES
 ========================== */
 
-@media (max-width: 768px) {
+@media screen and (max-width: 900px) {
 
     .navbar {
-        flex-direction: column;
+        flex-wrap: wrap;
         gap: 15px;
     }
 
+    .competences article {
+        width: 30%;
+        padding: 15px;
+    }
+}
+
+/* ==========================
+   SMARTPHONES
+========================== */
+
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+    }
+
     .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .presentation {
         flex-direction: column;
-        margin: 25px 15px;
+        width: calc(100% - 30px);
+        margin: 25px auto;
+        padding: 20px;
         text-align: center;
+    }
+
+    .presentation-image img {
+        width: 150px;
+        height: 150px;
     }
 
     .formation,
     .competences,
     .contact {
-        margin: 25px 15px;
+        width: calc(100% - 30px);
+        margin: 30px auto;
     }
 
     .competences article {
         display: block;
         width: 100%;
         margin: 15px 0;
+    }
+
+    .contact input,
+    .contact textarea {
+        width: 100%;
+    }
+
+    footer {
+        padding: 20px 10px;
     }
 }
