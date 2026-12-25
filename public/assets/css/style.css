@@ -7,6 +7,7 @@
     --primary-dark: #051937;
     --background: #f5f7fa;
     --text: #222;
+    --muted: #555;
     --white: #fff;
     --font-main: 'Maven Pro', sans-serif;
 }
@@ -125,7 +126,7 @@ header {
 }
 
 /* ==========================
-   FORMATION
+   FORMATION & EXPERIENCES
 ========================== */
 
 .formation {
@@ -152,6 +153,14 @@ header {
 }
 
 .formation article h3 {
+    margin-bottom: 4px;
+}
+
+.formation time {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
     margin-bottom: 10px;
 }
 
@@ -173,17 +182,33 @@ header {
     border-bottom: 2px solid var(--primary);
 }
 
+.competences > h3 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin: 28px 0 14px;
+}
+
 .competences-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 20px;
 }
 
 .competences article {
-    padding: 25px;
+    padding: 22px 18px;
     text-align: center;
     background-color: var(--white);
     border-radius: 12px;
+}
+
+.competences article h4 {
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.competences article p {
+    font-size: 14px;
+    color: var(--muted);
 }
 
 /* ==========================
@@ -281,12 +306,8 @@ footer {
         gap: 15px;
     }
 
-    .competences-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .competences article {
-        padding: 15px;
+        padding: 18px 14px;
     }
 }
 
