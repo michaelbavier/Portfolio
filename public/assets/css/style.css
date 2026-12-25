@@ -30,7 +30,6 @@ body {
     color: var(--text);
     background-color: var(--background);
     line-height: 1.6;
-    overflow-x: hidden;
 }
 
 img {
@@ -125,8 +124,8 @@ header {
 }
 
 .formation > h2 {
-    display: table;
-    width: auto;
+    display: inline-block;
+    width: fit-content;
     padding-bottom: 5px;
     margin-bottom: 25px;
     border-bottom: 2px solid var(--primary);
@@ -156,19 +155,21 @@ header {
 }
 
 .competences > h2 {
-    display: table;
-    width: auto;
+    display: inline-block;
+    width: fit-content;
     padding-bottom: 5px;
     margin-bottom: 25px;
     border-bottom: 2px solid var(--primary);
 }
 
+.competences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
 .competences article {
-    display: inline-block;
-    vertical-align: top;
-    width: 30%;
     padding: 25px;
-    margin-right: 2%;
     text-align: center;
     background-color: var(--white);
     border-radius: 12px;
@@ -185,8 +186,8 @@ header {
 }
 
 .contact > h2 {
-    display: table;
-    width: auto;
+    display: inline-block;
+    width: fit-content;
     padding-bottom: 5px;
     margin-bottom: 25px;
     border-bottom: 2px solid var(--primary);
@@ -218,6 +219,7 @@ header {
 }
 
 .contact button {
+    align-self: flex-start;
     padding: 12px 25px;
     border: none;
     border-radius: 6px;
@@ -230,6 +232,19 @@ header {
 
 .contact button:hover {
     background-color: var(--primary-dark);
+}
+
+/* ==========================
+   ACCESSIBILITE CLAVIER
+========================== */
+
+.nav-links a:focus-visible,
+.logo:focus-visible,
+.contact button:focus-visible,
+.contact input:focus-visible,
+.contact textarea:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
 }
 
 /* ==========================
@@ -255,8 +270,11 @@ footer {
         gap: 15px;
     }
 
+    .competences-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .competences article {
-        width: 30%;
         padding: 15px;
     }
 }
@@ -298,14 +316,13 @@ footer {
         margin: 30px auto;
     }
 
-    .competences article {
-        display: block;
-        width: 100%;
-        margin: 15px 0;
+    .competences-grid {
+        grid-template-columns: 1fr;
     }
 
     .contact input,
-    .contact textarea {
+    .contact textarea,
+    .contact button {
         width: 100%;
     }
 
