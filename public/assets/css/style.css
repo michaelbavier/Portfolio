@@ -133,7 +133,7 @@ header {
 
 .formation article {
     width: 100%;
-    margin: 15px 0;
+    margin: 22px 0;
     padding: 20px;
     background-color: var(--white);
     border-left: 4px solid var(--primary);
@@ -264,7 +264,6 @@ footer {
 ========================== */
 
 @media screen and (max-width: 900px) {
-
     .navbar {
         flex-wrap: wrap;
         gap: 15px;
@@ -284,16 +283,19 @@ footer {
 ========================== */
 
 @media screen and (max-width: 600px) {
-
     .navbar {
         flex-direction: column;
-        padding: 15px;
+        gap: 10px;
+        padding: 12px 15px;
     }
 
     .nav-links {
         width: 100%;
-        flex-direction: column;
-        gap: 10px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+        font-size: 14px;
     }
 
     .presentation {
@@ -314,6 +316,10 @@ footer {
     .contact {
         width: calc(100% - 30px);
         margin: 30px auto;
+    }
+
+    .formation article {
+        margin: 18px 0;
     }
 
     .competences-grid {
