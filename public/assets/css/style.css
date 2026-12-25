@@ -64,6 +64,17 @@ header {
     font-weight: bold;
 }
 
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--white);
+    font-size: 22px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 .nav-links {
     display: flex;
     align-items: center;
@@ -240,6 +251,7 @@ header {
 
 .nav-links a:focus-visible,
 .logo:focus-visible,
+.menu-toggle:focus-visible,
 .contact button:focus-visible,
 .contact input:focus-visible,
 .contact textarea:focus-visible {
@@ -284,18 +296,28 @@ footer {
 
 @media screen and (max-width: 600px) {
     .navbar {
-        flex-direction: column;
-        gap: 10px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
         padding: 12px 15px;
     }
 
+    .menu-toggle {
+        display: block;
+    }
+
     .nav-links {
+        display: none;
         width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px 14px;
-        font-size: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-top: 12px;
+        font-size: 15px;
+    }
+
+    .nav-links.is-open {
+        display: flex;
     }
 
     .presentation {
