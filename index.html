@@ -1,202 +1,60 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Portfolio de Michaël Bavier, développeur web et support IT.">
-
-    <title>Michaël Bavier | Développeur Web</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-
+    <meta name="description" content="Base de données de jeux : quêtes, cartes, boss et équipements.">
+    <title>Game Database</title>
     <link rel="stylesheet" href="public/assets/css/style.css">
 </head>
-
 <body>
 
-    <header>
-        <nav class="navbar" aria-label="Navigation principale">
-            <a href="#" class="logo" aria-label="Accueil - Michaël Bavier">Michaël Bavier</a>
+    <div class="container">
+        <header class="menu">
+            <nav class="navbar">
+                <h1 class="database">Game Database</h1>
 
-            <button
-                type="button"
-                class="menu-toggle"
-                aria-expanded="false"
-                aria-controls="nav-links"
-                aria-label="Ouvrir le menu"
-            >
-                ☰
-            </button>
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="burger" aria-label="Ouvrir le menu">☰</label>
 
-            <ul id="nav-links" class="nav-links">
-                <li><a href="#presentation">Présentation</a></li>
-                <li><a href="#formation">Formation &amp; Expériences</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+                <ul class="nav-links">
+                    <li><a href="#jeux">Jeux</a></li>
+                    <li><a href="#quetes">Quêtes</a></li>
+                    <li><a href="#carte">Carte</a></li>
+                    <li><a href="#boss">Boss</a></li>
+                    <li><a href="#equipement">Équipement</a></li>
+                </ul>
+            </nav>
+        </header>
 
-    <main>
-
-        <section id="presentation" class="presentation">
-
-            <div class="presentation-image">
-                <img
-                    src="public/assets/image/mike.jpg"
-                    alt="Portrait de Michaël Bavier"
-                >
+        <main>
+          
+          <form class="Search" role="search">
+            <label for="search-input" class="sr-only"> Rechercher un jeu</label>
+            <input id="search-input" type="search" placeholder="Rechercher un jeu...">
+            <button type="submit"> Chercher</button>
+          </form>
+            <div class="galerie-wrapper">
+                <section id="galerie" class="galerie">
+                    <img src="public/assets/image/Paysage.jpg" class="active" alt="Paysage 1">
+                    <img src="public/assets/image/Paysages.jpg" alt="Paysage 2" loading="lazy">
+                </section>
+                <div class="galerie-controles">
+                    <button type="button" id="flechePrecedente" aria-label="Image précédente">‹</button>
+                    <button type="button" id="flecheSuivante" aria-label="Image suivante">›</button>
+                </div>
             </div>
 
-            <div class="presentation-content">
-                <h1>Bonjour, je suis Michaël Bavier</h1>
+            <section id="presentation" class="presentation"></section>
+            <section id="jeux" class="jeux"></section>
+            <section id="quetes" class="quetes"></section>
+            <section id="carte" class="carte"></section>
+            <section id="boss" class="boss"></section>
+            <section id="equipement" class="equipement"></section>
+        </main>
+    </div>
 
-                <p>
-                    Développeur web junior passionné par l'informatique,
-                    les nouvelles technologies et le support technique.
-                </p>
-            </div>
-
-        </section>
-
-        <section id="formation" class="formation">
-
-            <h2>Formation et expériences</h2>
-
-            <article>
-                <h3>Helpdesk — CPAS de Schaerbeek</h3>
-                <p><time datetime="2019/2020">2019 – 2020</time></p>
-                <p>
-                    Prise en charge des appels et demandes utilisateurs, dispatching de tickets sur GLPI,
-                    gestion du télétravail et des imprimantes, création d'images OS, formatage et
-                    installation Linux pour des ASBL, activation sur switch Ethernet.
-                </p>
-            </article>
-
-            <article>
-                <h3>Formation BeCode — Développement web &amp; application mobile</h3>
-                <p><time datetime="2018-09/2019-03">Septembre 2018 – Mars 2019</time></p>
-                <p>
-                    Formation de développeur web suivie à Bruxelles : projets en équipe,
-                    bases HTML, CSS, JavaScript et PHP, installation de logiciels et systèmes.
-                </p>
-            </article>
-
-        </section>
-
-        <section id="competences" class="competences">
-
-            <h2>Mes compétences</h2>
-
-            <h3>Développement web</h3>
-            <div class="competences-grid">
-                <article>
-                    <h4>HTML</h4>
-                    <p>Solide</p>
-                </article>
-
-                <article>
-                    <h4>CSS</h4>
-                    <p>Solide</p>
-                </article>
-
-                <article>
-                    <h4>JavaScript</h4>
-                    <p>En cours / Notions</p>
-                </article>
-
-                <article>
-                    <h4>PHP</h4>
-                    <p>Notions</p>
-                </article>
-            </div>
-
-            <h3>Support IT &amp; Helpdesk</h3>
-            <div class="competences-grid">
-                <article>
-                    <h4>Ticketing GLPI</h4>
-                    <p>Dispatching &amp; suivi</p>
-                </article>
-
-                <article>
-                    <h4>OS &amp; Linux</h4>
-                    <p>Images OS, formatage, Ubuntu</p>
-                </article>
-
-                <article>
-                    <h4>Support &amp; Réseau</h4>
-                    <p>Téléphone, switch, imprimantes</p>
-                </article>
-            </div>
-
-        </section>
-
-        <section id="contact" class="contact">
-
-            <h2>Me contacter</h2>
-
-            <form action="#" method="post">
-
-                <label for="name">Nom</label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    autocomplete="name"
-                    required
-                >
-
-                <label for="email">Adresse e-mail</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    autocomplete="email"
-                    required
-                >
-
-                <label for="message">Message</label>
-                <textarea
-                    id="message"
-                    name="message"
-                    rows="6"
-                    required
-                ></textarea>
-
-                <button type="submit">Envoyer</button>
-
-            </form>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Michaël Bavier - Tous droits réservés.</p>
-    </footer>
-
-    <script>
-        const toggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-
-        if (toggle && navLinks) {
-            toggle.addEventListener('click', () => {
-                const isOpen = navLinks.classList.toggle('is-open');
-                toggle.setAttribute('aria-expanded', String(isOpen));
-            });
-
-            navLinks.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', () => {
-                    navLinks.classList.remove('is-open');
-                    toggle.setAttribute('aria-expanded', 'false');
-                });
-            });
-        }
-    </script>
-
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="js/animation.js" defer></script>
 </body>
 </html>
