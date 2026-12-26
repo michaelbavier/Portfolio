@@ -1,79 +1,44 @@
-/* ==========================
-   VARIABLES
-========================== */
-
-:root {
-    --primary: #405D89;
-    --primary-dark: #051937;
-    --background: #f5f7fa;
-    --text: #222;
-    --muted: #555;
-    --white: #fff;
-    --font-main: 'Maven Pro', sans-serif;
-}
-
-/* ==========================
-   RESET
-========================== */
-
+/* Style - Donnée jeux */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    font-family: var(--font-main);
-    color: var(--text);
-    background-color: var(--background);
-    line-height: 1.6;
+    font-family: sans-serif;
+    background-color: #101C32;
+    color: #EAF3FA;
 }
 
-img {
-    max-width: 100%;
-    display: block;
-}
-
-/* ==========================
-   NAVIGATION
-========================== */
-
-header {
+.container {
     width: 100%;
-    background-color: var(--primary);
-    color: var(--white);
+    background-color: #101C32;
+}
+
+.menu {
+    color: #EAF3FA;
 }
 
 .navbar {
     width: 100%;
     max-width: 1100px;
     margin: auto;
-    padding: 15px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 15px 20px;
+    background-color: #101C32;
 }
 
-.logo {
-    color: var(--white);
-    text-decoration: none;
-    font-size: 22px;
-    font-weight: bold;
+.database {
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    white-space: nowrap;
 }
 
-.menu-toggle {
+.menu-toggle,
+.burger {
     display: none;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: var(--white);
-    font-size: 22px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
 }
 
 .nav-links {
@@ -84,298 +49,111 @@ header {
 }
 
 .nav-links a {
-    color: var(--white);
+    color: inherit;
     text-decoration: none;
-    transition: color 0.3s ease;
 }
 
-.nav-links a:hover {
-    color: #b8cce8;
+/* Barre de recherche */
+
+.Search{ display: flex;
+justify-content: center;
+align-items: center;
+gap: 8px;width: 100%;
+margin: 20px auto;
+padding: 0 16px;}
+
+.Search input [type="search"]{
+  width: 100%;max-width: 600px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  box-sizing: border-box;
 }
 
-/* ==========================
-   PRESENTATION
-========================== */
+.Search button {padding: 10px 18px;
+font-style: 1rem; cursor: pointer;}
 
-.presentation {
-    width: calc(100% - 40px);
-    max-width: 900px;
-    margin: 50px auto;
-    padding: 30px;
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    background-color: var(--white);
-    border-radius: 20px;
+/* Galerie / pseudo-carrousel */
+.galerie-wrapper {
+    width: 100%;
+    max-width: 820px;
+    margin: 24px auto;
+    padding: 0 16px;
 }
 
-.presentation-image img {
-    width: 200px;
-    height: 200px;
+.galerie {
+    position: relative;
+    width: 100%;
+    height: clamp(220px, 45vw, 420px);
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #192B46;
+}
+
+.galerie img {
+    display: none;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 50%;
 }
 
-.presentation-content {
-    flex: 1;
+.galerie img.active {
+    display: block;
 }
 
-.presentation-content h1 {
-    color: var(--primary);
-    margin-bottom: 15px;
-}
-
-/* ==========================
-   FORMATION & EXPERIENCES
-========================== */
-
-.formation {
-    width: calc(100% - 40px);
-    max-width: 900px;
-    margin: 50px auto;
-}
-
-.formation > h2 {
-    display: inline-block;
-    width: fit-content;
-    padding-bottom: 5px;
-    margin-bottom: 25px;
-    border-bottom: 2px solid var(--primary);
-}
-
-.formation article {
-    width: 100%;
-    margin: 22px 0;
-    padding: 20px;
-    background-color: var(--white);
-    border-left: 4px solid var(--primary);
-    border-radius: 8px;
-}
-
-.formation article h3 {
-    margin-bottom: 4px;
-}
-
-.formation time {
-    display: inline-block;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-/* ==========================
-   COMPETENCES
-========================== */
-
-.competences {
-    width: calc(100% - 40px);
-    max-width: 900px;
-    margin: 50px auto;
-}
-
-.competences > h2 {
-    display: inline-block;
-    width: fit-content;
-    padding-bottom: 5px;
-    margin-bottom: 25px;
-    border-bottom: 2px solid var(--primary);
-}
-
-.competences > h3 {
-    font-size: 18px;
-    color: var(--primary-dark);
-    margin: 28px 0 14px;
-}
-
-.competences-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-}
-
-.competences article {
-    padding: 22px 18px;
-    text-align: center;
-    background-color: var(--white);
-    border-radius: 12px;
-}
-
-.competences article h4 {
-    color: var(--primary);
-    margin-bottom: 6px;
-}
-
-.competences article p {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-/* ==========================
-   CONTACT
-========================== */
-
-.contact {
-    width: calc(100% - 40px);
-    max-width: 900px;
-    margin: 50px auto;
-}
-
-.contact > h2 {
-    display: inline-block;
-    width: fit-content;
-    padding-bottom: 5px;
-    margin-bottom: 25px;
-    border-bottom: 2px solid var(--primary);
-}
-
-.contact form {
+.galerie-controles {
     display: flex;
-    flex-direction: column;
-    gap: 15px;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
 }
 
-.contact label {
-    font-weight: bold;
-}
-
-.contact input,
-.contact textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
+#flechePrecedente,
+#flecheSuivante {
+    width: 46px;
+    height: 40px;
+    border: 1px solid #EAF3FA;
     border-radius: 6px;
-    font-family: inherit;
-    font-size: 16px;
-    background-color: var(--white);
-}
-
-.contact textarea {
-    resize: vertical;
-}
-
-.contact button {
-    align-self: flex-start;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--primary);
-    color: var(--white);
-    font-size: 16px;
+    background-color: #192B46;
+    color: #EAF3FA;
+    font-size: 1.5rem;
+    line-height: 1;
     cursor: pointer;
-    transition: background-color 0.3s ease;
 }
 
-.contact button:hover {
-    background-color: var(--primary-dark);
+#flechePrecedente:hover,
+#flecheSuivante:hover {
+    background-color: #EAF3FA;
+    color: #101C32;
 }
 
-/* ==========================
-   ACCESSIBILITE CLAVIER
-========================== */
-
-.nav-links a:focus-visible,
-.logo:focus-visible,
-.menu-toggle:focus-visible,
-.contact button:focus-visible,
-.contact input:focus-visible,
-.contact textarea:focus-visible {
-    outline: 2px solid var(--primary-dark);
-    outline-offset: 2px;
-}
-
-/* ==========================
-   FOOTER
-========================== */
-
-footer {
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-    background-color: var(--primary);
-    color: var(--white);
-}
-
-/* ==========================
-   TABLETTES
-========================== */
-
-@media screen and (max-width: 900px) {
+@media (max-width: 768px) {
     .navbar {
+        position: relative;
         flex-wrap: wrap;
-        gap: 15px;
     }
 
-    .competences article {
-        padding: 18px 14px;
-    }
-}
-
-/* ==========================
-   SMARTPHONES
-========================== */
-
-@media screen and (max-width: 600px) {
-    .navbar {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        padding: 12px 15px;
-    }
-
-    .menu-toggle {
+    .burger {
         display: block;
+        color: #EAF3FA;
+        font-size: 1.6rem;
+        cursor: pointer;
+        line-height: 1;
     }
 
     .nav-links {
         display: none;
-        width: 100%;
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
-        padding-top: 12px;
-        font-size: 15px;
+        gap: 12px;
+        width: 100%;
+        padding: 15px 12px;
     }
 
-    .nav-links.is-open {
+    .menu-toggle:checked ~ .nav-links {
         display: flex;
     }
 
-    .presentation {
-        flex-direction: column;
-        width: calc(100% - 30px);
-        margin: 25px auto;
-        padding: 20px;
-        text-align: center;
-    }
-
-    .presentation-image img {
-        width: 150px;
-        height: 150px;
-    }
-
-    .formation,
-    .competences,
-    .contact {
-        width: calc(100% - 30px);
-        margin: 30px auto;
-    }
-
-    .formation article {
-        margin: 18px 0;
-    }
-
-    .competences-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact input,
-    .contact textarea,
-    .contact button {
-        width: 100%;
-    }
-
-    footer {
-        padding: 20px 10px;
+    .galerie {
+        height: 210px;
     }
 }
